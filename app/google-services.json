@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "933765476881",
+    "project_id": "kriogger",
+    "storage_bucket": "kriogger.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:933765476881:android:a479e61f9836087d2a77b0",
+        "android_client_info": {
+          "package_name": "com.example.krisslogger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlVYwgRwWZM2pKzrAyRfSk67jMh8ZfZGA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
