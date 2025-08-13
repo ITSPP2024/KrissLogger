@@ -1,6 +1,7 @@
 package com.example.krisslogger
 
 import android.os.Bundle
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -19,6 +20,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        // Iniciar el servicio de ubicación
+        val locationServiceIntent = Intent(this, LocationService::class.java)
+        startService(locationServiceIntent)
         setContent {
             KrissLoggerTheme {
                 Surface(

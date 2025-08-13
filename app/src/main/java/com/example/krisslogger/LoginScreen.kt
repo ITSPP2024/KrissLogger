@@ -10,13 +10,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 @Composable
 fun LoginScreen(navController: NavController) {
-    val auth = FirebaseAuth.getInstance()
+    val firestore = FirebaseFirestore.getInstance()
 
     var email by remember { mutableStateOf("") }
+    var phone by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -29,16 +30,28 @@ fun LoginScreen(navController: NavController) {
             modifier = Modifier.padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Iniciar Sesión", style = MaterialTheme.typography.headlineMedium)
+            Text("KrissLogger", style = MaterialTheme.typography.headlineMedium)
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
                 label = { Text("Correo electrónico") },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            OutlinedTextField(
+                value = phone,
+                onValueChange = { phone = it },
+                label = { Text("Número de teléfono") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -49,40 +62,83 @@ fun LoginScreen(navController: NavController) {
                 label = { Text("Contraseña") },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(24.dp))
+
+            if (errorMessage != null) {
+                Text(
+                    text = errorMessage!!,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+            }
 
             Button(
                 onClick = {
-                    isLoading = true
-                    auth.signInWithEmailAndPassword(email, password)
-                        .addOnCompleteListener { task ->
-                            isLoading = false
-                            if (task.isSuccessful) {
-                                navController.navigate("home")
-                            } else {
-                                errorMessage = task.exception?.message
+                    if (email.isNotBlank() && phone.isNotBlank() && password.isNotBlank()) {
+                        isLoading = true
+                        errorMessage = null
+
+                        // Buscar usuario en la colección devices
+                        firestore.collection("devices")
+                            .whereEqualTo("email", email)
+                            .whereEqualTo("phoneNumber", phone)
+                            .whereEqualTo("password", password)
+                            .get()
+                            .addOnSuccessListener { documents ->
+                                if (!documents.isEmpty) {
+                                    // Usuario encontrado, actualizar lastActive
+                                    val deviceDoc = documents.documents[0]
+                                    deviceDoc.reference.update(
+                                        "lastActive", com.google.firebase.Timestamp.now()
+                                    )
+
+                                    isLoading = false
+                                    navController.navigate("home")
+                                } else {
+                                    // Usuario no encontrado, crear nuevo dispositivo
+                                    val newDevice = hashMapOf(
+                                        "email" to email,
+                                        "phoneNumber" to phone,
+                                        "password" to password,
+                                        "ownerName" to "Usuario",
+                                        "createdAt" to com.google.firebase.Timestamp.now(),
+                                        "lastActive" to com.google.firebase.Timestamp.now()
+                                    )
+
+                                    firestore.collection("devices")
+                                        .add(newDevice)
+                                        .addOnSuccessListener {
+                                            isLoading = false
+                                            navController.navigate("home")
+                                        }
+                                        .addOnFailureListener { e ->
+                                            isLoading = false
+                                            errorMessage = "Error al crear dispositivo: ${e.message}"
+                                        }
+                                }
                             }
-                        }
+                            .addOnFailureListener { e ->
+                                isLoading = false
+                                errorMessage = "Error al verificar credenciales: ${e.message}"
+                            }
+                    } else {
+                        errorMessage = "Por favor, completa todos los campos"
+                    }
                 },
-                enabled = !isLoading
+                enabled = !isLoading,
+                modifier = Modifier.fillMaxWidth()
             ) {
                 if (isLoading) {
                     CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(16.dp)
                     )
                 } else {
-                    Text("Ingresar")
+                    Text("Iniciar Sesión")
                 }
-            }
-
-            errorMessage?.let {
-                Spacer(modifier = Modifier.height(12.dp))
-                Text(it, color = MaterialTheme.colorScheme.error)
             }
         }
     }
