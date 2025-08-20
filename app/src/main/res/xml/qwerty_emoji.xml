@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:keyWidth="10%p"
+    android:keyHeight="60dp"
+    android:horizontalGap="3dp"
+    android:verticalGap="3dp">
+
+    <!-- Primera fila: emojis de caras -->
+    <Row>
+        <Key android:codes="128512" android:keyLabel="😀" android:keyEdgeFlags="left" />
+        <Key android:codes="128513" android:keyLabel="😁" />
+        <Key android:codes="128514" android:keyLabel="😂" />
+        <Key android:codes="128515" android:keyLabel="😃" />
+        <Key android:codes="128516" android:keyLabel="😄" />
+        <Key android:codes="128517" android:keyLabel="😅" />
+        <Key android:codes="128518" android:keyLabel="😆" />
+        <Key android:codes="128521" android:keyLabel="😉" />
+        <Key android:codes="128522" android:keyLabel="😊" />
+        <Key android:codes="128525" android:keyLabel="😍" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Segunda fila: más emojis de caras -->
+    <Row>
+        <Key android:codes="128526" android:keyLabel="😎" android:keyEdgeFlags="left" />
+        <Key android:codes="128528" android:keyLabel="😐" />
+        <Key android:codes="128530" android:keyLabel="😒" />
+        <Key android:codes="128532" android:keyLabel="😔" />
+        <Key android:codes="128534" android:keyLabel="😖" />
+        <Key android:codes="128536" android:keyLabel="😘" />
+        <Key android:codes="128538" android:keyLabel="😚" />
+        <Key android:codes="128540" android:keyLabel="😜" />
+        <Key android:codes="128544" android:keyLabel="😠" />
+        <Key android:codes="128545" android:keyLabel="😡" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Tercera fila: emojis de corazones y gestos -->
+    <Row>
+        <Key android:codes="10084" android:keyLabel="❤️" android:keyEdgeFlags="left" />
+        <Key android:codes="128420" android:keyLabel="💔" />
+        <Key android:codes="128155" android:keyLabel="💛" />
+        <Key android:codes="128154" android:keyLabel="💚" />
+        <Key android:codes="128153" android:keyLabel="💙" />
+        <Key android:codes="128156" android:keyLabel="💜" />
+        <Key android:codes="128077" android:keyLabel="👍" />
+        <Key android:codes="128078" android:keyLabel="👎" />
+        <Key android:codes="128079" android:keyLabel="👏" />
+        <Key android:codes="-1" android:keyLabel="⌫" android:keyWidth="15%p" android:isRepeatable="true"
+            android:keyEdgeFlags="right" android:keyBackground="@drawable/key_background_function" />
+    </Row>
+
+    <!-- Cuarta fila: más gestos y objetos -->
+    <Row>
+        <Key android:codes="-1" android:keyLabel="⇧" android:keyWidth="15%p" android:isModifier="true"
+            android:isSticky="true" android:keyEdgeFlags="left"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="128175" android:keyLabel="🎯" />
+        <Key android:codes="127881" android:keyLabel="🎉" />
+        <Key android:codes="128293" android:keyLabel="🔥" />
+        <Key android:codes="11088" android:keyLabel="⭐" />
+        <Key android:codes="128170" android:keyLabel="💪" />
+        <Key android:codes="129300" android:keyLabel="🤔" />
+        <Key android:codes="129315" android:keyLabel="🤣" />
+        <Key android:codes="128557" android:keyLabel="😭" />
+        <Key android:codes="128591" android:keyLabel="🙏" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Quinta fila: controles -->
+    <Row android:rowEdgeFlags="bottom">
+        <Key android:codes="-3" android:keyLabel="ABC" android:keyWidth="15%p" android:keyEdgeFlags="left"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="-4" android:keyLabel="!@#" android:keyWidth="15%p"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="32" android:keyLabel="espacio" android:keyWidth="35%p" android:isRepeatable="true" />
+        <Key android:codes="-5" android:keyLabel="áéí" android:keyWidth="15%p"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="10" android:keyLabel="⏎" android:keyWidth="20%p" android:keyEdgeFlags="right"
+            android:keyBackground="@drawable/key_background_function" />
+    </Row>
+
+</Keyboard>

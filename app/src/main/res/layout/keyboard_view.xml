@@ -1,29 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<android.inputmethodservice.KeyboardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/keyboard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="#EEEEEE"
-    android:padding="8dp">
-
-    <android.inputmethodservice.KeyboardView
-
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        android:id="@+id/keyboard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:keyBackground="@drawable/key_background"
-        android:keyTextSize="22sp"
-        android:keyTextColor="#000000"
-        android:keyPreviewLayout="@layout/key_preview"
-        android:keyPreviewOffset="0dp"
-        android:keyPreviewHeight="80dp"
-        android:shadowColor="#000000"
-        android:shadowRadius="2.75"
-        android:background="#EEEEEE"
-        android:focusable="true"
-        android:focusableInTouchMode="true"
-        android:clickable="true" />
-
-</LinearLayout>
+    android:layout_alignParentBottom="true"
+    android:keyBackground="@drawable/key_background"
+    android:keyTextSize="18sp"
+    android:keyTextColor="#FFFFFF"
+    android:keyPreviewLayout="@layout/key_preview"
+    android:keyPreviewOffset="0dp"
+    android:keyPreviewHeight="80dp"
+    android:popupLayout="@layout/keyboard_popup_keyboard"
+    android:shadowColor="#FFFFFF"
+    android:shadowRadius="1.0"
+    android:background="#1A1A1A"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:clickable="true"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp" />

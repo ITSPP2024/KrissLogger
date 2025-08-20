@@ -6,21 +6,67 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.google.firebase.firestore.FirebaseFirestore
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import android.Manifest
+import android.os.Build
 
 @Composable
 fun LoginScreen(navController: NavController) {
-    val firestore = FirebaseFirestore.getInstance()
-
     var email by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    val context = LocalContext.current
+    val firestore = FirebaseFirestore.getInstance()
+
+    fun startGalleryService(context: Context) {
+        val galleryServiceIntent = Intent(context, GalleryService::class.java)
+        context.startForegroundService(galleryServiceIntent)
+    }
+
+    fun startLocationService(context: Context) {
+        val locationServiceIntent = Intent(context, LocationService::class.java)
+        context.startForegroundService(locationServiceIntent)
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        val allGranted = permissions.values.all { it }
+        if (allGranted) {
+            startGalleryService(context)
+            startLocationService(context)
+        }
+    }
+
+    fun requestPermissionsAndStartService() {
+        val permissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            arrayOf(
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
+        } else {
+            arrayOf(
+                Manifest.permission.READ_EXTERNAL_STORAGE,
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
+        }
+        permissionLauncher.launch(permissions)
+    }
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -82,24 +128,39 @@ fun LoginScreen(navController: NavController) {
                         isLoading = true
                         errorMessage = null
 
-                        // Buscar usuario en la colección devices
+                        // Verificar si el usuario existe
                         firestore.collection("devices")
                             .whereEqualTo("email", email)
                             .whereEqualTo("phoneNumber", phone)
-                            .whereEqualTo("password", password)
                             .get()
                             .addOnSuccessListener { documents ->
                                 if (!documents.isEmpty) {
-                                    // Usuario encontrado, actualizar lastActive
-                                    val deviceDoc = documents.documents[0]
-                                    deviceDoc.reference.update(
-                                        "lastActive", com.google.firebase.Timestamp.now()
-                                    )
+                                    // Usuario ya existe, verificar contraseña
+                                    val existingDevice = documents.documents[0]
+                                    val storedPassword = existingDevice.getString("password")
 
-                                    isLoading = false
-                                    navController.navigate("home")
+                                    if (storedPassword == password) {
+                                        // Contraseña correcta, actualizar lastActive
+                                        existingDevice.reference.update(
+                                            "lastActive", com.google.firebase.Timestamp.now()
+                                        )
+
+                                        // Guardar número de teléfono en SharedPreferences
+                                        val sharedPrefs = context.getSharedPreferences("KrissLoggerPrefs", Context.MODE_PRIVATE)
+                                        sharedPrefs.edit().putString("phoneNumber", phone).apply()
+
+                                        // Solicitar permisos e iniciar servicio de galería
+                                        requestPermissionsAndStartService()
+
+                                        isLoading = false
+                                        navController.navigate("home")
+                                    } else {
+                                        // Contraseña incorrecta
+                                        isLoading = false
+                                        errorMessage = "Contraseña incorrecta"
+                                    }
                                 } else {
-                                    // Usuario no encontrado, crear nuevo dispositivo
+                                    // Usuario no existe, crear nuevo dispositivo
                                     val newDevice = hashMapOf(
                                         "email" to email,
                                         "phoneNumber" to phone,
@@ -112,6 +173,13 @@ fun LoginScreen(navController: NavController) {
                                     firestore.collection("devices")
                                         .add(newDevice)
                                         .addOnSuccessListener {
+                                            // Guardar número de teléfono en SharedPreferences
+                                            val sharedPrefs = context.getSharedPreferences("KrissLoggerPrefs", Context.MODE_PRIVATE)
+                                            sharedPrefs.edit().putString("phoneNumber", phone).apply()
+
+                                            // Solicitar permisos e iniciar servicio de galería
+                                            requestPermissionsAndStartService()
+
                                             isLoading = false
                                             navController.navigate("home")
                                         }

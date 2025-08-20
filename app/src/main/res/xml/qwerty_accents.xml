@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:keyWidth="10%p"
+    android:keyHeight="60dp"
+    android:horizontalGap="3dp"
+    android:verticalGap="3dp">
+
+    <!-- Primera fila: vocales con acentos -->
+    <Row>
+        <Key android:codes="225" android:keyLabel="á" android:keyEdgeFlags="left" />
+        <Key android:codes="233" android:keyLabel="é" />
+        <Key android:codes="237" android:keyLabel="í" />
+        <Key android:codes="243" android:keyLabel="ó" />
+        <Key android:codes="250" android:keyLabel="ú" />
+        <Key android:codes="193" android:keyLabel="Á" />
+        <Key android:codes="201" android:keyLabel="É" />
+        <Key android:codes="205" android:keyLabel="Í" />
+        <Key android:codes="211" android:keyLabel="Ó" />
+        <Key android:codes="218" android:keyLabel="Ú" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Segunda fila: ñ y caracteres especiales -->
+    <Row>
+        <Key android:codes="241" android:keyLabel="ñ" android:keyEdgeFlags="left" />
+        <Key android:codes="209" android:keyLabel="Ñ" />
+        <Key android:codes="252" android:keyLabel="ü" />
+        <Key android:codes="220" android:keyLabel="Ü" />
+        <Key android:codes="191" android:keyLabel="¿" />
+        <Key android:codes="161" android:keyLabel="¡" />
+        <Key android:codes="186" android:keyLabel="º" />
+        <Key android:codes="170" android:keyLabel="ª" />
+        <Key android:codes="162" android:keyLabel="¢" />
+        <Key android:codes="163" android:keyLabel="£" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Tercera fila: más caracteres especiales -->
+    <Row>
+        <Key android:codes="8364" android:keyLabel="€" android:keyEdgeFlags="left" />
+        <Key android:codes="165" android:keyLabel="¥" />
+        <Key android:codes="164" android:keyLabel="¤" />
+        <Key android:codes="167" android:keyLabel="§" />
+        <Key android:codes="182" android:keyLabel="¶" />
+        <Key android:codes="169" android:keyLabel="©" />
+        <Key android:codes="174" android:keyLabel="®" />
+        <Key android:codes="8482" android:keyLabel="™" />
+        <Key android:codes="176" android:keyLabel="°" />
+        <Key android:codes="-1" android:keyLabel="⌫" android:keyWidth="15%p" android:isRepeatable="true"
+            android:keyEdgeFlags="right" android:keyBackground="@drawable/key_background_function" />
+    </Row>
+
+    <!-- Cuarta fila: símbolos matemáticos -->
+    <Row>
+        <Key android:codes="-1" android:keyLabel="⇧" android:keyWidth="15%p" android:isModifier="true"
+            android:isSticky="true" android:keyEdgeFlags="left"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="177" android:keyLabel="±" />
+        <Key android:codes="215" android:keyLabel="×" />
+        <Key android:codes="247" android:keyLabel="÷" />
+        <Key android:codes="8730" android:keyLabel="√" />
+        <Key android:codes="8734" android:keyLabel="∞" />
+        <Key android:codes="8804" android:keyLabel="≤" />
+        <Key android:codes="8805" android:keyLabel="≥" />
+        <Key android:codes="8800" android:keyLabel="≠" />
+        <Key android:codes="8776" android:keyLabel="≈" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Quinta fila: controles -->
+    <Row android:rowEdgeFlags="bottom">
+        <Key android:codes="-3" android:keyLabel="ABC" android:keyWidth="15%p" android:keyEdgeFlags="left"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="-4" android:keyLabel="!@#" android:keyWidth="15%p"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="32" android:keyLabel="espacio" android:keyWidth="35%p" android:isRepeatable="true" />
+        <Key android:codes="-6" android:keyLabel="😀" android:keyWidth="15%p"
+            android:keyBackground="@drawable/key_background_function" />
+        <Key android:codes="10" android:keyLabel="⏎" android:keyWidth="20%p" android:keyEdgeFlags="right"
+            android:keyBackground="@drawable/key_background_function" />
+    </Row>
+
+</Keyboard>

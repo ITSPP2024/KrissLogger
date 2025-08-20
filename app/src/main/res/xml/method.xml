@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<input-method xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="KrissLogger.com.mx.SettingsActivity"
-    android:isDefault="false">
+<input-method xmlns:android="http://schemas.android.com/apk/res/android">
+    <subtype
+        android:name="@string/app_name"
+        android:label="KrissLogger Keyboard"
+        android:imeSubtypeLocale="es"
+        android:imeSubtypeMode="keyboard" />
 </input-method>
+
